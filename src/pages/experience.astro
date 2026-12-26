@@ -1,8 +1,85 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { academicWork, jobs, profile } from '../data/profile';
 ---
 
-<Layout title="Portfolio Facundo Gerez" description=''>
+<Layout title="Experiencia" description={`Experiencia y proyectos académicos de ${profile.name}.`}>
+	<PageHeader title="Experiencia" description="Lo que construí, en qué contexto y cuál fue mi parte." />
 
+	{jobs.length > 0 && (
+		<section>
+			<h2>Trabajo</h2>
+			<ol>
+				{jobs.map((job) => (
+					<li>
+						<p class="muted">{job.period}</p>
+						<div class="card">
+							<h3>{job.role} · {job.company}</h3>
+							<p>{job.description}</p>
+							{job.stack && <ul class="tags">{job.stack.map((item) => <li>{item}</li>)}</ul>}
+						</div>
+					</li>
+				))}
+			</ol>
+		</section>
+	)}
+
+	<section>
+		<h2>Proyectos académicos</h2>
+		<ol>
+			{academicWork.map((work) => (
+				<li>
+					<p class="muted">{work.period}</p>
+					<div class="card">
+						<h3>{work.title}</h3>
+						<p>{work.description}</p>
+						<a href={`${profile.links.github}/${work.repo}`} target="_blank" rel="noopener" aria-label={`Ver el código de ${work.title}`}>Ver código</a>
+					</div>
+				</li>
+			))}
+		</ol>
+	</section>
 </Layout>
 
+<style>
+	section + section {
+		margin-top: 3rem;
+	}
+	h2 {
+		margin-bottom: 1rem;
+	}
+	ol {
+		display: grid;
+		gap: 0.75rem;
+		list-style: none;
+	}
+	ol > li {
+		display: grid;
+		grid-template-columns: 9rem 1fr;
+		gap: 1rem;
+	}
+	ol > li > p {
+		padding-top: 1.25rem;
+	}
+	.card {
+		display: grid;
+		justify-items: start;
+		gap: 0.5rem;
+	}
+	h3 {
+		font-size: 1.15rem;
+	}
+	a {
+		text-underline-offset: 3px;
+	}
+	@media (max-width: 640px) {
+		ol > li {
+			grid-template-columns: 1fr;
+			gap: 0.25rem;
+		}
+		ol > li > p {
+			padding-top: 0.5rem;
+		}
+	}
+</style>

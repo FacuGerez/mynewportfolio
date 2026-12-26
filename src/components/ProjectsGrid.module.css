@@ -1,0 +1,52 @@
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.count {
+	margin: 1rem 0;
+}
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+	gap: 0.75rem;
+	list-style: none;
+}
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	transition: border-color 0.2s;
+}
+.card:hover {
+	border-color: var(--accent);
+}
+.card h2 {
+	font-size: 1.2rem;
+	overflow-wrap: anywhere;
+}
+.footer {
+	margin-top: auto;
+	display: grid;
+	gap: 0.5rem;
+}
+.meta,
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 1rem;
+	font-size: 0.9rem;
+}
+.dot {
+	display: inline-block;
+	width: 0.7rem;
+	height: 0.7rem;
+	margin-right: 0.4rem;
+	border-radius: 100%;
+}
+.links a {
+	padding: 0.35rem 0;
+	font-weight: 700;
+	text-underline-offset: 3px;
+}

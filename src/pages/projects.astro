@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProjectsGrid from '../components/ProjectsGrid.tsx';
+import { getProjects } from '../lib/buildProjects';
+import { profile } from '../data/profile';
+
+const projects = await getProjects();
+---
+
+<Layout title="Proyectos" description={`Proyectos de ${profile.name}: aplicaciones web, sistemas operativos, juegos y algoritmos.`}>
+	<PageHeader title="Proyectos" description="Mis repositorios públicos, traídos directamente de GitHub." />
+	<ProjectsGrid client:load initialProjects={projects} />
+	<p class="more"><a class="pill" href={profile.links.github} target="_blank" rel="me noopener">Ver mi perfil de GitHub</a></p>
+</Layout>
+
+<style>
+	.more {
+		margin-top: 2rem;
+		text-align: center;
+	}
+</style>

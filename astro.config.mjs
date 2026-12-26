@@ -6,7 +6,12 @@ import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
+  // Cambiar si el sitio pasa a un dominio propio (se usa en canonical y Open Graph)
+  site: 'https://mynewportfolio-sigma.vercel.app',
   integrations: [react()],
   output: 'static',
   adapter: vercelStatic(),
+  redirects: {
+    '/proyects': '/projects',
+  },
 });

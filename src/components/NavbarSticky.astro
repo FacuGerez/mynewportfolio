@@ -2,62 +2,66 @@
 import Buttonnav from './Buttonnav.astro'
 import Hogar from '../icons/Hogar.astro'
 import AboutMe from '../icons/Usuario.astro'
-import Proyects from '../icons/Programacion.astro'
+import Projects from '../icons/Programacion.astro'
 import Experience from '../icons/Maleta.astro'
 import Contact from '../icons/BurbujaDeDialogo.astro'
 import Theme from '../icons/Theme.astro'
-import {DarkModeToggle} from '../icons/Theme.jsx'
 ---
-<nav>
+<nav aria-label="Principal">
     <ul>
-        <Buttonnav href="/">
-          <Hogar width='40px'/>
+        <Buttonnav href="/" label="Inicio">
+          <Hogar width='40'/>
         </Buttonnav>
-        <Buttonnav  href="/about">
-          <AboutMe width='40px'/>
+        <Buttonnav href="/about" label="Sobre mí">
+          <AboutMe width='40'/>
         </Buttonnav>
-        <Buttonnav  href="/proyects">
-          <Proyects width='40px'/>
+        <Buttonnav href="/projects" label="Proyectos">
+          <Projects width='40'/>
         </Buttonnav>
-        <Buttonnav  href="/experience">
-          <Experience width='40px'/>
+        <Buttonnav href="/experience" label="Experiencia">
+          <Experience width='40'/>
         </Buttonnav>
-        <Buttonnav  href="/contact">
-          <Contact width='40px'/>
+        <Buttonnav href="/contact" label="Contacto">
+          <Contact width='40'/>
         </Buttonnav>
-        <DarkModeToggle client:only transitions.transition:persist/>
-        <!-- <Theme/> -->
-        <!-- <DarkModeToggle client:only /> -->
+        <li><Theme/></li>
     </ul>
 </nav>
 <style>
     nav{
+        --nav-icon: 40px;
+        --nav-padding: 10px;
         position: sticky;
         display: flex;
         justify-content: center;
-        align-items: initial;
+        align-items: center;
         bottom: 0;
         width: 100%;
-        height: 100px;
-        background-color: rgba(0,0,0,0.1);
-        backdrop-filter: blur(99px);
+        height: var(--navbar-height);
         z-index: 1000;
+        /* La barra ocupa todo el ancho, pero solo la píldora recibe clics */
+        pointer-events: none;
 	}
     ul{
-        height: 80%;
-        max-width: min-content;
-        border: 1px solid white;
-        border-radius: 20rem;
         display: flex;
-        flex-direction: row;
-        justify-content: center;
         align-items: center;
-        gap: 4px;
-        backdrop-filter: blur(12px);
-        padding: 5px;
+        gap: 1rem;
+        padding: 8px 16px;
+        border: 1px solid var(--border);
+        border-radius: 20rem;
+        background-color: var(--nav);
+        backdrop-filter: blur(16px);
+        list-style: none;
+        pointer-events: auto;
     }
-    .icon{
-        max-width: 40px;
-        aspect-ratio: 1/1;
+    @media (max-width: 640px) {
+        nav {
+            --nav-icon: 24px;
+            --nav-padding: 9px;
+        }
+        ul {
+            gap: 6px;
+            padding: 6px 8px;
+        }
     }
 </style>

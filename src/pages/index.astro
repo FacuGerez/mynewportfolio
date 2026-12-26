@@ -5,22 +5,24 @@ import Github from "../icons/GithubIcon.astro";
 import Linkedin from "../icons/LinkedinIcon.astro";
 import Email from "../icons/EmailIcon.astro";
 import Cv from "../icons/CvIcon.astro";
+import { profile } from '../data/profile';
+
+const { links } = profile;
 ---
 
-<Layout title="Portfolio Facundo Gerez" description=''>
-	<!-- from 320 < with < 500 => this is a cellphone so its necesary to fix this css -->
+<Layout description={`Portfolio de ${profile.name}, ${profile.role} de ${profile.location}. Proyectos, experiencia y contacto.`}>
 	<div class="home">
 		<div class="home__content">
-			<img class="home__logo" src="hogar.png" alt="logo de Facu" />
-			<h1 class="home__title"><b>Facundo Gerez</b></h1>
-			<p class="home__description">Astro is a new kind of static site builder that delivers
-				lightning-fast performance with a modern developer experience.</p>
-			<div>
-				<Github width="24" />
-				<Linkedin width="24" />
-				<Email width="24" />
-				<Cv width="24" />
-			</div>
+			<img class="home__logo" src="/hogar.png" alt="" width="50" height="50" />
+			<h1 class="home__title">{profile.name}</h1>
+			<p class="home__role">{profile.role} · {profile.location}</p>
+			<p class="home__description muted">{profile.tagline}</p>
+			<ul class="home__links">
+				<li><a href={links.github} target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><Github width="24" /></a></li>
+				<li><a href={links.linkedin} target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><Linkedin width="24" /></a></li>
+				<li><a href={`mailto:${links.email}`} aria-label="Email" title="Email"><Email width="24" /></a></li>
+				{links.cv && <li><a href={links.cv} target="_blank" aria-label="Currículum (PDF)" title="Currículum"><Cv width="24" /></a></li>}
+			</ul>
 		</div>
 		<GridBento />
 	</div>
@@ -28,16 +30,36 @@ import Cv from "../icons/CvIcon.astro";
 
 <style>
 	.home {
-		max-width: 100%;
 		display: grid;
-		grid-template-rows: auto 1fr;
-		gap: 6rem;
+		gap: clamp(2rem, 6vh, 3.5rem);
 	}
-	.home__content {
-		gap: 1px;
+	.home__title {
+		margin-top: 0.5rem;
+		font-size: clamp(2.25rem, 7vw, 3.25rem);
+		font-weight: 800;
 	}
-	.home__logo {
-		width: 50px;
-		height: 50px;
+	.home__role {
+		margin-top: 0.25rem;
+		font-size: 1.15rem;
+	}
+	.home__description {
+		max-width: 58ch;
+		margin-top: 0.75rem;
+	}
+	.home__links {
+		display: flex;
+		gap: 0.25rem;
+		/* Alinea el primer ícono con el texto, sin perder área táctil */
+		margin: 0.75rem 0 0 -10px;
+		list-style: none;
+	}
+	.home__links a {
+		display: flex;
+		padding: 10px;
+		border-radius: 100%;
+		transition: color 0.2s;
+	}
+	.home__links a:hover {
+		color: var(--accent);
 	}
 </style>

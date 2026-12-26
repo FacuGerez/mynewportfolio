@@ -1,37 +1,36 @@
 ---
 interface BentoindivProps {
     title: string;
+    href: string;
     gridarea: string;
 }
-const { title, gridarea } = Astro.props;
+const { title, href, gridarea } = Astro.props as BentoindivProps;
 ---
 
-<article class={gridarea}>
-    <span>{title}</span>
+<article class:list={['card', gridarea]}>
+    <h2><a class="pill" href={href}>{title}</a></h2>
     <slot />
 </article>
 <style>
     article {
-        border: 1px solid #ccc;
-        border-radius: 1rem;
-        padding: 1rem;
-        backdrop-filter: blur(99px);
-        height: 100%;
-        width: 100%;
+        position: relative;
         display: flex;
         flex-direction: column;
+        gap: 1rem;
+        transition: border-color 0.2s;
     }
-    span {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border: 1px solid #ccc;
-        border-radius: 3rem;
-        backdrop-filter: blur(99px);
-        height: 32px;
-        width: min-content;
-        padding: 1rem;
-        text-wrap: nowrap;
-        background-color: rgba(0,0,0,0.1);
+    article:hover {
+        border-color: var(--accent);
+    }
+    h2 {
+        font-size: 1rem;
+        font-weight: 400;
+    }
+    /* Toda la tarjeta lleva a la sección */
+    h2 a::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 1rem;
     }
 </style>

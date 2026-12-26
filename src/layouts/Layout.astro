@@ -1,84 +1,59 @@
 ---
+import '../styles/global.css';
 import NavbarSticky from '../components/NavbarSticky.astro';
 import { ViewTransitions } from 'astro:transitions';
-import  SpeedInsights  from "@vercel/speed-insights/astro"
+import SpeedInsights from "@vercel/speed-insights/astro"
+import { profile } from '../data/profile';
 interface Props {
-	title: string;
+	/** Sin título, la pestaña muestra nombre y rol */
+	title?: string;
 	description: string;
+	noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
+const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site);
+const image = new URL('/og.png', Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es-AR">
 	<head>
 		<meta charset="UTF-8" />
+		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/png" href="/hogar.png" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_AR" />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={image} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script is:inline>
+			// En línea y en el head: aplica el tema antes del primer pintado, sin parpadeo
+			(() => {
+				const applyTheme = () => {
+					const theme = localStorage.getItem('theme');
+					const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+					document.documentElement.classList.toggle('dark', dark);
+				};
+				applyTheme();
+				document.addEventListener('astro:after-swap', applyTheme);
+			})();
+		</script>
 		<ViewTransitions />
 		<SpeedInsights/>
 	</head>
 	<body>
-		<main>
+		<a class="skip" href="#contenido">Ir al contenido</a>
+		<main id="contenido" tabindex="-1">
 			<slot />
 		</main>
 		<NavbarSticky/>
 	</body>
 </html>
-<style is:global>
-	*{
-		margin: 0;
-		padding: 0;
-		box-sizing: border-box;
-	}
-	:root {
-		--background: rgb(252, 235, 253);
-		--color-text: black;
-		--font-aplicacion: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto ;
-		--navbar-height: 100px;
-	}
-	html.dark {
-		--background: rgb(12, 0, 20);
-		--color-text: white;
-	}
-</style>
-<style>
-	body{
-		position: relative;
-		font-family: var(--font-aplicacion), sans-serif;
-		background-color: var(--background);
-		background-image: url("violetdarknest.svg");
-		color: var(--color-text);
-		background-position-x: 60%;
-	}
-	main {
-		position: relative;
-		min-height: calc(100vh - var(--navbar-height));
-		padding: 10vh 20vw 5vh 20vw;
-	}
-</style>
-<script>
-	function colorupdate() {
-		const theme = (() => {
-			if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-				return localStorage.getItem('theme');
-			} else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-				return 'dark';
-			}else{
-				return 'light';
-			}
-		})();
-		window.localStorage.setItem('theme', theme === "dark" ? "dark" : "light");
-		if (theme === "dark") {
-			document.documentElement.classList.add("dark");
-		} else {
-			document.documentElement.classList.remove("dark");
-		}
-	}
-	colorupdate();
-	document.addEventListener("astro:page-load", colorupdate);
-</script>
