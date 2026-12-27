@@ -57,8 +57,8 @@ function ProjectCard({ project }: { project: Project }) {
 							{project.language}
 						</span>
 					)}
-					{project.stars > 0 && <span aria-label={`${project.stars} estrellas`}>★ {project.stars}</span>}
-					{project.updatedAt && <span className="muted">{dateFormat.format(new Date(project.updatedAt))}</span>}
+					{project.stars > 0 && <span title="Estrellas en GitHub">★ {project.stars}</span>}
+					{project.updatedAt && <span className="muted" title="Última actualización">{dateFormat.format(new Date(project.updatedAt))}</span>}
 				</p>
 				<p className={styles.links}>
 					<a href={project.url} target="_blank" rel="noopener" aria-label={`Código de ${project.title}`}>Código</a>

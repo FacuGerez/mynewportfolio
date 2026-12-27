@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
-// Import /static for a static site
-import vercelStatic from '@astrojs/vercel/static';
+import vercel from '@astrojs/vercel';
+import sitemap from '@astrojs/sitemap';
 
 import react from "@astrojs/react";
 
@@ -8,9 +8,9 @@ import react from "@astrojs/react";
 export default defineConfig({
   // Cambiar si el sitio pasa a un dominio propio (se usa en canonical y Open Graph)
   site: 'https://my-portfolio-lime-pi-27.vercel.app',
-  integrations: [react()],
+  integrations: [react(), sitemap()],
   output: 'static',
-  adapter: vercelStatic(),
+  adapter: vercel(),
   redirects: {
     '/proyects': '/projects',
   },

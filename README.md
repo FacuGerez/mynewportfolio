@@ -6,7 +6,7 @@ Sitio personal hecho con [Astro](https://astro.build) y React, publicado en Verc
 ## Desarrollo
 
 ```sh
-npm install
+npm install      # requiere Node 22.23.4 o superior
 npm run dev      # http://localhost:4321
 npm run build    # chequeo de tipos y build de producción
 ```
