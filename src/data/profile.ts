@@ -29,12 +29,12 @@ export const profile = {
 		'Hago aplicaciones web de punta a punta y me gusta entender qué pasa por debajo: de la interfaz al sistema operativo.',
 	about: [
 		'Soy Facu, desarrollador Full Stack de Buenos Aires, Argentina.',
-		'Trabajo sobre todo con JavaScript, TypeScript y React en el frontend, y con Python en el backend. También programo en Java, C# y C.',
+		'Hoy mi especialidad es TypeScript, y Java con Spring Boot en el backend. También manejo JavaScript, React, Python, C, C++ y C#.',
 		'Muchos de mis proyectos públicos son trabajos de la Facultad de Ingeniería de la UBA: un juego multijugador en C++, una shell, un sistema de archivos y varias aplicaciones web. La mayoría los hice en equipo.',
 	],
 	skills: [
-		{ group: 'Lenguajes', items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'C#', 'C', 'C++'] },
-		{ group: 'Web', items: ['React', 'Astro', 'Flask', 'FastAPI', 'Ruby on Rails'] },
+		{ group: 'Lenguajes', items: ['TypeScript', 'Java', 'JavaScript', 'Python', 'C', 'C++', 'C#'] },
+		{ group: 'Web', items: ['Spring Boot', 'React', 'Astro', 'Flask', 'FastAPI', 'Ruby on Rails'] },
 		{ group: 'Datos', items: ['SQLite', 'MongoDB', 'SQLAlchemy'] },
 		{ group: 'Herramientas', items: ['Git', 'Docker', 'Linux', 'CMake'] },
 	],

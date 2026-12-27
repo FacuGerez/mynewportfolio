@@ -30,13 +30,14 @@ export interface Project {
 
 function toProject(repo: GithubRepo): Project {
 	const override = projectOverrides[repo.name];
+	const demo = override?.demo ?? repo.homepage;
 	return {
 		name: repo.name,
 		title: override?.title ?? repo.name.replace(/[-_]+/g, ' '),
 		description: override?.description ?? repo.description,
 		url: repo.html_url,
 		// "homepage" es texto libre en GitHub: solo aceptamos URLs web
-		demo: repo.homepage && /^https?:\/\//.test(repo.homepage) ? repo.homepage : null,
+		demo: demo && /^https?:\/\//.test(demo) ? demo : null,
 		language: repo.language ?? override?.language ?? null,
 		tags: override?.tags ?? repo.topics ?? [],
 		stars: repo.stargazers_count,
@@ -84,7 +85,7 @@ export function fallbackProjects(): Project[] {
 			title: override.title,
 			description: override.description,
 			url: `${profile.links.github}/${name}`,
-			demo: null,
+			demo: override.demo ?? null,
 			language: override.language ?? null,
 			tags: override.tags ?? [],
 			stars: 0,

@@ -13,7 +13,7 @@ const { links } = profile;
 <Layout description={`Portfolio de ${profile.name}, ${profile.role} de ${profile.location}. Proyectos, experiencia y contacto.`}>
 	<div class="home">
 		<div class="home__content">
-			<img class="home__logo" src="/hogar.png" alt="" width="50" height="50" />
+			<img class="home__logo" src="/hogar.png" alt={`Logo de ${profile.name}`} width="50" height="50" />
 			<h1 class="home__title">{profile.name}</h1>
 			<p class="home__role">{profile.role} · {profile.location}</p>
 			<p class="home__description muted">{profile.tagline}</p>

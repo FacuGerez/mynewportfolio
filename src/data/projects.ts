@@ -12,6 +12,8 @@ export interface ProjectOverride {
 	tags?: string[];
 	language?: string;
 	featured?: boolean;
+	/** Reemplaza al sitio web cargado en el repositorio de GitHub */
+	demo?: string;
 }
 
 export const projectOverrides: Record<string, ProjectOverride> = {
@@ -41,6 +43,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
 		description: 'El sitio que estás viendo: páginas estáticas y proyectos sincronizados con la API de GitHub.',
 		tags: ['Astro', 'React', 'Vercel'],
 		language: 'Astro',
+		demo: 'https://my-portfolio-lime-pi-27.vercel.app',
 	},
 	sisop_shell: {
 		title: 'Shell de Unix',

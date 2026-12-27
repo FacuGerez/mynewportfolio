@@ -1,7 +1,7 @@
 # Portfolio de Facundo Gerez
 
 Sitio personal hecho con [Astro](https://astro.build) y React, publicado en Vercel:
-<https://mynewportfolio-sigma.vercel.app>
+<https://my-portfolio-lime-pi-27.vercel.app>
 
 ## Desarrollo
 

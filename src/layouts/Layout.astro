@@ -33,6 +33,7 @@ const image = new URL('/og.png', Astro.site);
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:image" content={image} />
+		<meta property="og:image:alt" content={`${profile.name}, ${profile.role}`} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<script is:inline>
 			// En línea y en el head: aplica el tema antes del primer pintado, sin parpadeo
