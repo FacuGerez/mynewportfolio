@@ -84,8 +84,11 @@ export const profile = {
 		linkedin: 'https://www.linkedin.com/in/facu-gerez-dev',
 		email: 'facundogerezuba@gmail.com',
 		whatsapp: 'https://wa.me/5491136539260',
-		/** Poné los PDF en public/ y su ruta acá ('/cv-es.pdf'). Con null, el ícono no se muestra. */
-		cv: { es: null, en: null } as Record<'es' | 'en', string | null>,
+		/** Links públicos de Drive (solo lectura). Para actualizar un CV sin cambiar el link, subí una versión nueva del mismo archivo. Con null, el ícono no se muestra. */
+		cv: {
+			es: 'https://drive.google.com/file/d/1x-UWnm1ua2xankpEJjjTD7KROHf8RrHQ/view',
+			en: 'https://drive.google.com/file/d/1a9dRryBxNmAPTZLMXkDHbN7JaEKPKKZ4/view',
+		} as Record<'es' | 'en', string | null>,
 	},
 };
 
