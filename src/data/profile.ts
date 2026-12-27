@@ -114,7 +114,7 @@ export const jobs: Job[] = [
 	{
 		role: { es: 'Profesor de programación freelance', en: 'Freelance programming instructor' },
 		company: 'Coding Giants',
-		period: { es: 'Ago 2024 – 2025', en: 'Aug 2024 – 2025' },
+		period: { es: 'Ago 2024 – Sep 2025', en: 'Aug 2024 – Sep 2025' },
 		description: {
 			es: 'Trabajo temporal: clases de programación para chicos de 6 a 18 años, con bloques para los más chicos y Python o C# para los más grandes.',
 			en: 'Temporary job: programming lessons for students aged 6 to 18, with block-based tools for the youngest and Python or C# for the oldest.',
