@@ -74,9 +74,9 @@ export const profile = {
 	] as { title: Text; description: Text }[],
 	skills: [
 		{ group: { es: 'Lenguajes', en: 'Languages' }, items: ['TypeScript', 'Java', 'JavaScript', 'Python', 'C', 'C++', 'C#'] },
-		{ group: { es: 'Frontend', en: 'Frontend' }, items: ['React', 'Astro', 'DevExtreme', 'Bootstrap'] },
-		{ group: { es: 'Backend', en: 'Backend' }, items: ['Spring Boot', 'FastAPI', 'Flask', 'Ruby on Rails', 'JasperReports'] },
-		{ group: { es: 'Datos', en: 'Data' }, items: ['SQLite', 'MongoDB'] },
+		{ group: { es: 'Frontend', en: 'Frontend' }, items: ['React', 'Next.js', 'Astro', 'DevExtreme', 'Bootstrap', 'Tailwind CSS'] },
+		{ group: { es: 'Backend', en: 'Backend' }, items: ['Spring Boot', 'NestJS', 'FastAPI', 'Flask', 'Django', 'Ruby on Rails', 'JasperReports'] },
+		{ group: { es: 'Datos', en: 'Data' }, items: ['PostgreSQL', 'MySQL', 'SQLite', 'MongoDB'] },
 		{ group: { es: 'Herramientas', en: 'Tools' }, items: ['Git', 'Docker', 'Linux'] },
 	] as { group: Text; items: string[] }[],
 	links: {
@@ -111,12 +111,22 @@ export const jobs: Job[] = [
 		},
 		stack: ['React', 'DevExtreme', 'Bootstrap', 'Java', 'Spring Boot', 'JasperReports'],
 	},
+	{
+		role: { es: 'Profesor de programación freelance', en: 'Freelance programming instructor' },
+		company: 'Coding Giants',
+		period: { es: 'Ago 2024 – 2025', en: 'Aug 2024 – 2025' },
+		description: {
+			es: 'Trabajo temporal: clases de programación para chicos de 6 a 18 años, con bloques para los más chicos y Python o C# para los más grandes.',
+			en: 'Temporary job: programming lessons for students aged 6 to 18, with block-based tools for the youngest and Python or C# for the oldest.',
+		},
+		stack: ['Python', 'C#', 'Unity', 'Scratch'],
+	},
 ];
 
 export const education = {
 	title: { es: 'Ingeniería en Informática', en: 'Informatics Engineering' } as Text,
 	school: { es: 'Facultad de Ingeniería, Universidad de Buenos Aires', en: 'School of Engineering, University of Buenos Aires' } as Text,
-	period: { es: 'En curso', en: 'In progress' } as Text,
+	period: { es: 'Mar 2021 – Hoy', en: 'Mar 2021 – Present' } as Text,
 	description: { es: 'Graduación prevista en 2027.', en: 'Expected graduation in 2027.' } as Text,
 };
 
