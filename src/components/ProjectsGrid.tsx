@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { fetchProjects, type Project } from '../lib/github';
+import { ui, type Lang } from '../i18n';
 import styles from './ProjectsGrid.module.css';
 
-const CACHE_KEY = 'github-projects';
+const CACHE_KEY = 'github-projects-v2';
 const CACHE_TIME = 10 * 60 * 1000;
 
 const LANGUAGE_COLORS: Record<string, string> = {
@@ -20,7 +21,11 @@ const LANGUAGE_COLORS: Record<string, string> = {
 };
 
 // Zona fija para que el HTML del build y el del navegador coincidan
-const dateFormat = new Intl.DateTimeFormat('es-AR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dateOptions = { month: 'long', year: 'numeric', timeZone: 'UTC' } as const;
+const dateFormats = {
+	es: new Intl.DateTimeFormat('es-AR', dateOptions),
+	en: new Intl.DateTimeFormat('en-US', dateOptions),
+};
 
 /** Sin token, GitHub permite 60 consultas por hora por IP: guardamos la respuesta un rato. */
 async function loadProjects(): Promise<Project[]> {
@@ -39,13 +44,15 @@ async function loadProjects(): Promise<Project[]> {
 	return projects;
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
+	const t = ui[lang];
+	const title = project.title[lang];
 	return (
 		<li className={`card ${styles.card}`}>
-			<h2>{project.title}</h2>
-			{project.description && <p className="muted">{project.description}</p>}
+			<h2>{title}</h2>
+			{project.description && <p className="muted">{project.description[lang]}</p>}
 			{project.tags.length > 0 && (
-				<ul className="tags" aria-label="Tecnologías">
+				<ul className="tags" aria-label={t.technologies}>
 					{project.tags.map((tag) => <li key={tag}>{tag}</li>)}
 				</ul>
 			)}
@@ -57,13 +64,13 @@ function ProjectCard({ project }: { project: Project }) {
 							{project.language}
 						</span>
 					)}
-					{project.stars > 0 && <span title="Estrellas en GitHub">★ {project.stars}</span>}
-					{project.updatedAt && <span className="muted" title="Última actualización">{dateFormat.format(new Date(project.updatedAt))}</span>}
+					{project.stars > 0 && <span title={t.stars}>★ {project.stars}</span>}
+					{project.updatedAt && <span className="muted" title={t.updated}>{dateFormats[lang].format(new Date(project.updatedAt))}</span>}
 				</p>
 				<p className={styles.links}>
-					<a href={project.url} target="_blank" rel="noopener" aria-label={`Código de ${project.title}`}>Código</a>
+					<a href={project.url} target="_blank" rel="noopener" aria-label={`${t.codeOf} ${title}`}>{t.code}</a>
 					{project.demo && (
-						<a href={project.demo} target="_blank" rel="noopener" aria-label={`Demo de ${project.title}`}>Demo</a>
+						<a href={project.demo} target="_blank" rel="noopener" aria-label={`${t.demoOf} ${title}`}>{t.demo}</a>
 					)}
 				</p>
 			</div>
@@ -72,7 +79,8 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 /** Muestra los proyectos del build y los actualiza desde GitHub al cargar la página. */
-export default function ProjectsGrid({ initialProjects }: { initialProjects: Project[] }) {
+export default function ProjectsGrid({ initialProjects, lang }: { initialProjects: Project[]; lang: Lang }) {
+	const t = ui[lang];
 	const [projects, setProjects] = useState(initialProjects);
 	const [language, setLanguage] = useState<string | null>(null);
 
@@ -93,9 +101,9 @@ export default function ProjectsGrid({ initialProjects }: { initialProjects: Pro
 
 	return (
 		<>
-			<div className={styles.filters} role="group" aria-label="Filtrar por lenguaje">
+			<div className={styles.filters} role="group" aria-label={t.filter}>
 				<button className="pill" type="button" aria-pressed={!selected} onClick={() => setLanguage(null)}>
-					Todos
+					{t.all}
 				</button>
 				{languages.map((name) => (
 					<button key={name} className="pill" type="button" aria-pressed={selected === name} onClick={() => setLanguage(name)}>
@@ -104,10 +112,10 @@ export default function ProjectsGrid({ initialProjects }: { initialProjects: Pro
 				))}
 			</div>
 			<p className={`muted ${styles.count}`} role="status">
-				{visible.length} {visible.length === 1 ? 'proyecto' : 'proyectos'}
+				{visible.length} {visible.length === 1 ? t.projectOne : t.projectMany}
 			</p>
 			<ul className={styles.grid}>
-				{visible.map((project) => <ProjectCard key={project.name} project={project} />)}
+				{visible.map((project) => <ProjectCard key={project.name} project={project} lang={lang} />)}
 			</ul>
 		</>
 	);

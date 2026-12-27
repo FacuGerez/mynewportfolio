@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProjectsGrid from '../components/ProjectsGrid.tsx';
+import { getProjects } from '../lib/buildProjects';
+import { profile } from '../data/profile';
+import { toLang, ui } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = ui[lang];
+
+const projects = await getProjects();
+---
+
+<Layout title={t.projects} description={t.projectsDescription}>
+	<PageHeader title={t.projects} description={t.projectsIntro} />
+	<ProjectsGrid client:load initialProjects={projects} lang={lang} />
+	<p class="more"><a class="pill" href={profile.links.github} target="_blank" rel="me noopener">{t.githubProfile}</a></p>
+</Layout>
+
+<style>
+	.more {
+		margin-top: 2rem;
+		text-align: center;
+	}
+</style>

@@ -1,3 +1,4 @@
+import type { Text } from '../i18n';
 import { profile } from '../data/profile';
 import { hiddenRepos, projectOverrides } from '../data/projects';
 
@@ -17,8 +18,8 @@ interface GithubRepo {
 
 export interface Project {
 	name: string;
-	title: string;
-	description: string | null;
+	title: Text;
+	description: Text | null;
 	url: string;
 	demo: string | null;
 	language: string | null;
@@ -30,11 +31,12 @@ export interface Project {
 
 function toProject(repo: GithubRepo): Project {
 	const override = projectOverrides[repo.name];
+	const name = repo.name.replace(/[-_]+/g, ' ');
 	const demo = override?.demo ?? repo.homepage;
 	return {
 		name: repo.name,
-		title: override?.title ?? repo.name.replace(/[-_]+/g, ' '),
-		description: override?.description ?? repo.description,
+		title: override?.title ?? { es: name, en: name },
+		description: override?.description ?? (repo.description ? { es: repo.description, en: repo.description } : null),
 		url: repo.html_url,
 		// "homepage" es texto libre en GitHub: solo aceptamos URLs web
 		demo: demo && /^https?:\/\//.test(demo) ? demo : null,

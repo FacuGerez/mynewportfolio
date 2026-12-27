@@ -6,25 +6,29 @@ import Projects from '../icons/Programacion.astro'
 import Experience from '../icons/Maleta.astro'
 import Contact from '../icons/BurbujaDeDialogo.astro'
 import Theme from '../icons/Theme.astro'
+import { localizePath, toLang, ui } from '../i18n'
+
+const lang = toLang(Astro.currentLocale)
+const t = ui[lang]
 ---
-<nav aria-label="Principal">
+<nav aria-label={t.nav}>
     <ul>
-        <Buttonnav href="/" label="Inicio">
+        <Buttonnav href={localizePath('/', lang)} label={t.home}>
           <Hogar width='40'/>
         </Buttonnav>
-        <Buttonnav href="/about" label="Sobre mí">
+        <Buttonnav href={localizePath('/about', lang)} label={t.about}>
           <AboutMe width='40'/>
         </Buttonnav>
-        <Buttonnav href="/projects" label="Proyectos">
+        <Buttonnav href={localizePath('/projects', lang)} label={t.projects}>
           <Projects width='40'/>
         </Buttonnav>
-        <Buttonnav href="/experience" label="Experiencia">
+        <Buttonnav href={localizePath('/experience', lang)} label={t.experience}>
           <Experience width='40'/>
         </Buttonnav>
-        <Buttonnav href="/contact" label="Contacto">
+        <Buttonnav href={localizePath('/contact', lang)} label={t.contact}>
           <Contact width='40'/>
         </Buttonnav>
-        <li><Theme/></li>
+        <li><Theme label={t.theme}/></li>
     </ul>
 </nav>
 <style>

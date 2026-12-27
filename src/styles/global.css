@@ -133,3 +133,11 @@ h1, h2, h3 {
 		animation: none !important;
 	}
 }
+
+/* Cambio de idioma, arriba a la derecha */
+.lang {
+	position: absolute;
+	top: 1rem;
+	right: 1.25rem;
+	z-index: 1;
+}

@@ -4,6 +4,7 @@ import NavbarSticky from '../components/NavbarSticky.astro';
 import { ClientRouter } from 'astro:transitions';
 import SpeedInsights from "@vercel/speed-insights/astro"
 import { profile } from '../data/profile';
+import { basePath, localizePath, toLang, ui, type Lang } from '../i18n';
 interface Props {
 	/** Sin título, la pestaña muestra nombre y rol */
 	title?: string;
@@ -12,14 +13,18 @@ interface Props {
 }
 
 const { title, description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
-const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site);
-const image = new URL('/og.png', Astro.site);
+const lang = toLang(Astro.currentLocale);
+const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+const path = basePath(Astro.url.pathname);
+const urlFor = (target: Lang) => new URL(localizePath(path, target), Astro.site);
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role[lang]}`;
+const canonical = urlFor(lang);
+const image = new URL(lang === 'es' ? '/og.png' : '/og-en.png', Astro.site);
 const person = {
 	'@context': 'https://schema.org',
 	'@type': 'Person',
 	name: profile.name,
-	jobTitle: profile.role,
+	jobTitle: profile.role[lang],
 	url: Astro.site,
 	email: `mailto:${profile.links.email}`,
 	sameAs: [profile.links.github, profile.links.linkedin],
@@ -28,27 +33,35 @@ const person = {
 ---
 
 <!doctype html>
-<html lang="es-AR">
+<html lang={lang === 'es' ? 'es-AR' : 'en'}>
 	<head>
 		<meta charset="UTF-8" />
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/png" href="/hogar.png" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="generator" content={Astro.generator} />
-		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+		{noindex ? <meta name="robots" content="noindex" /> : (
+			<>
+				<link rel="canonical" href={canonical} />
+				<link rel="alternate" hreflang="es" href={urlFor('es')} />
+				<link rel="alternate" hreflang="en" href={urlFor('en')} />
+				<link rel="alternate" hreflang="x-default" href={urlFor('es')} />
+			</>
+		)}
 		<meta property="og:type" content="website" />
-		<meta property="og:locale" content="es_AR" />
+		<meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:image" content={image} />
-		<meta property="og:image:alt" content={`${profile.name}, ${profile.role}`} />
+		<meta property="og:image:alt" content={`${profile.name}, ${profile.role[lang]}`} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="theme-color" content="#fcebfd" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#0c0014" media="(prefers-color-scheme: dark)" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
-		{Astro.url.pathname === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />}
+		{path === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />}
 		<script is:inline>
 			// En línea y en el head: aplica el tema antes del primer pintado, sin parpadeo
 			(() => {
@@ -65,7 +78,14 @@ const person = {
 		<SpeedInsights/>
 	</head>
 	<body>
-		<a class="skip" href="#contenido">Ir al contenido</a>
+		<a class="skip" href="#contenido">{ui[lang].skip}</a>
+		{!noindex && (
+			<header>
+				<a class="pill lang" href={localizePath(path, otherLang)} hreflang={otherLang} lang={otherLang}>
+					{otherLang === 'en' ? 'English' : 'Español'}
+				</a>
+			</header>
+		)}
 		<main id="contenido" tabindex="-1">
 			<slot />
 		</main>

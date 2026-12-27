@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GridBento from '../components/GridBento.astro';
+import Github from "../icons/GithubIcon.astro";
+import Linkedin from "../icons/LinkedinIcon.astro";
+import Email from "../icons/EmailIcon.astro";
+import Cv from "../icons/CvIcon.astro";
+import { profile } from '../data/profile';
+import { toLang, ui } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = ui[lang];
+
+const { links } = profile;
+---
+
+<Layout description={t.homeDescription}>
+	<div class="home">
+		<div class="home__content">
+			<img class="home__logo" src="/logo.webp" alt={t.logoAlt} width="112" height="112" />
+			<h1 class="home__title">{profile.name}</h1>
+			<p class="home__role">{profile.role[lang]} · {profile.location}</p>
+			<p class="home__description muted">{profile.tagline[lang]}</p>
+			<ul class="home__links">
+				<li><a href={links.github} target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><Github width="24" /></a></li>
+				<li><a href={links.linkedin} target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><Linkedin width="24" /></a></li>
+				<li><a href={`mailto:${links.email}`} aria-label="Email" title="Email"><Email width="24" /></a></li>
+				{links.cv[lang] && <li><a href={links.cv[lang]} target="_blank" aria-label={t.cv} title={t.cv}><Cv width="24" /></a></li>}
+			</ul>
+		</div>
+		<GridBento />
+	</div>
+</Layout>
+
+<style>
+	.home {
+		display: grid;
+		gap: clamp(2rem, 6vh, 3.5rem);
+	}
+	.home__logo {
+		border: 2px solid var(--accent);
+		border-radius: 100%;
+	}
+	.home__title {
+		margin-top: 0.75rem;
+		font-size: clamp(2.25rem, 7vw, 3.25rem);
+		font-weight: 800;
+	}
+	.home__role {
+		margin-top: 0.25rem;
+		font-size: 1.15rem;
+	}
+	.home__description {
+		max-width: 58ch;
+		margin-top: 0.75rem;
+	}
+	.home__links {
+		display: flex;
+		gap: 0.25rem;
+		/* Alinea el primer ícono con el texto, sin perder área táctil */
+		margin: 0.75rem 0 0 -10px;
+		list-style: none;
+	}
+	.home__links a {
+		display: flex;
+		padding: 10px;
+		border-radius: 100%;
+		transition: color 0.2s;
+	}
+	.home__links a:hover {
+		color: var(--accent);
+	}
+</style>

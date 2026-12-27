@@ -1,43 +1,45 @@
 ---
 import Bentoindiv from "./Bentoindiv.astro";
 import { getProjects } from "../lib/buildProjects";
-import { academicWork, jobs, profile } from "../data/profile";
+import { jobs, profile } from "../data/profile";
+import { localizePath, toLang, ui } from "../i18n";
+
+const lang = toLang(Astro.currentLocale);
+const t = ui[lang];
 
 const featured = (await getProjects()).filter((project) => project.featured).slice(0, 3);
-const experience = jobs.length > 0
-	? jobs.slice(0, 3).map((job) => ({ title: job.role, detail: `${job.company} · ${job.period}` }))
-	: academicWork.slice(0, 4).map((work) => ({ title: work.title, detail: work.period }));
 ---
 
 <div class="home__bento">
-	<Bentoindiv title="Proyectos" href="/projects" gridarea="bento1">
+	<Bentoindiv title={t.projects} href={localizePath('/projects', lang)} gridarea="bento1">
 		<ul class="projects">
 			{featured.map((project) => (
 				<li>
-					<a href={project.url} target="_blank" rel="noopener">{project.title}</a>
-					<p class="muted">{project.description}</p>
+					<a href={project.url} target="_blank" rel="noopener">{project.title[lang]}</a>
+					<p class="muted">{project.description?.[lang]}</p>
 				</li>
 			))}
 		</ul>
 	</Bentoindiv>
-	<Bentoindiv title="Experiencia" href="/experience" gridarea="bento2">
+	<Bentoindiv title={t.experience} href={localizePath('/experience', lang)} gridarea="bento2">
 		<ul class="experience">
-			{experience.map((item) => (
+			{jobs.slice(0, 3).map((job) => (
 				<li>
-					<p>{item.title}</p>
-					<p class="muted">{item.detail}</p>
+					<p>{job.company}</p>
+					<p>{job.role[lang]}</p>
+					<p class="muted">{job.period[lang]}</p>
 				</li>
 			))}
 		</ul>
 	</Bentoindiv>
-	<Bentoindiv title="Sobre mí" href="/about" gridarea="bento3">
-		<p>{profile.about[1]}</p>
+	<Bentoindiv title={t.about} href={localizePath('/about', lang)} gridarea="bento3">
+		<p>{profile.summary[lang]}</p>
 		<ul class="tags">
 			{["TypeScript", "Java", "Spring Boot", "React", "Python"].map((skill) => <li>{skill}</li>)}
 		</ul>
 	</Bentoindiv>
-	<Bentoindiv title="Contactame" href="/contact" gridarea="bento4">
-		<p>¿Tenés un proyecto o una propuesta? Escribime.</p>
+	<Bentoindiv title={t.contactMe} href={localizePath('/contact', lang)} gridarea="bento4">
+		<p>{t.contactTeaser}</p>
 	</Bentoindiv>
 </div>
 

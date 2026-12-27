@@ -16,9 +16,14 @@ npm run build    # chequeo de tipos y build de producción
 | Qué | Archivo |
 | :-- | :-- |
 | Textos, links, stack, experiencia laboral y CV | `src/data/profile.ts` |
+| Botones y títulos de sección en ambos idiomas | `src/i18n.ts` |
 | Título, descripción, destacados y repos ocultos | `src/data/projects.ts` |
 | Colores y estilos compartidos | `src/styles/global.css` |
 | Dominio del sitio | `astro.config.mjs` |
+
+## Idiomas
+
+El español está en `/` y el inglés en `/en`. Las dos versiones usan las mismas vistas (`src/views/`), y cada texto se escribe con `es` y `en`.
 
 ## Cómo se conecta con GitHub
 
