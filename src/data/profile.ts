@@ -74,9 +74,9 @@ export const profile = {
 	] as { title: Text; description: Text }[],
 	skills: [
 		{ group: { es: 'Lenguajes', en: 'Languages' }, items: ['TypeScript', 'Java', 'JavaScript', 'Python', 'C', 'C++', 'C#'] },
-		{ group: { es: 'Frontend', en: 'Frontend' }, items: ['React', 'Next.js', 'Astro', 'DevExtreme', 'Bootstrap', 'Tailwind CSS'] },
-		{ group: { es: 'Backend', en: 'Backend' }, items: ['Spring Boot', 'NestJS', 'FastAPI', 'Flask', 'Django', 'JasperReports'] },
-		{ group: { es: 'Datos', en: 'Data' }, items: ['PostgreSQL', 'MySQL', 'SQLite', 'MongoDB'] },
+		{ group: { es: 'Frontend', en: 'Frontend' }, items: ['React', 'Astro', 'DevExtreme', 'Bootstrap'] },
+		{ group: { es: 'Backend', en: 'Backend' }, items: ['Spring Boot', 'FastAPI', 'Flask', 'Ruby on Rails', 'JasperReports'] },
+		{ group: { es: 'Datos', en: 'Data' }, items: ['SQLite', 'MongoDB'] },
 		{ group: { es: 'Herramientas', en: 'Tools' }, items: ['Git', 'Docker', 'Linux'] },
 	] as { group: Text; items: string[] }[],
 	links: {
@@ -116,7 +116,7 @@ export const jobs: Job[] = [
 export const education = {
 	title: { es: 'Ingeniería en Informática', en: 'Informatics Engineering' } as Text,
 	school: { es: 'Facultad de Ingeniería, Universidad de Buenos Aires', en: 'School of Engineering, University of Buenos Aires' } as Text,
-	period: { es: 'Mar 2021 – Hoy', en: 'Mar 2021 – Present' } as Text,
+	period: { es: 'En curso', en: 'In progress' } as Text,
 	description: { es: 'Graduación prevista en 2027.', en: 'Expected graduation in 2027.' } as Text,
 };
 
