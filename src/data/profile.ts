@@ -86,8 +86,8 @@ export const profile = {
 		whatsapp: 'https://wa.me/5491136539260',
 		/** Links públicos de Drive (solo lectura). Para actualizar un CV sin cambiar el link, subí una versión nueva del mismo archivo. Con null, el ícono no se muestra. */
 		cv: {
-			es: 'https://drive.google.com/file/d/1x-UWnm1ua2xankpEJjjTD7KROHf8RrHQ/view',
-			en: 'https://drive.google.com/file/d/1a9dRryBxNmAPTZLMXkDHbN7JaEKPKKZ4/view',
+			es: 'https://drive.google.com/file/d/1GXQInugOLGc23QkFglxrzbLcB1m272He/view',
+			en: 'https://drive.google.com/file/d/11DfobwJcAq9BYSZP_iRKBGjFhJluZMjV/view',
 		} as Record<'es' | 'en', string | null>,
 	},
 };
