@@ -11,6 +11,10 @@ npm run dev      # http://localhost:4321
 npm run build    # chequeo de tipos y build de producción
 ```
 
+`overrides` en `package.json` fuerza versiones sin vulnerabilidades de cuatro dependencias internas de Astro y Vercel. Al actualizar, probá sacarlo: si `npm audit` sigue en 0, ya no hace falta.
+
+TypeScript queda en la versión 6 hasta que `@astrojs/check` admita la 7.
+
 ## Dónde se edita cada cosa
 
 | Qué | Archivo |
