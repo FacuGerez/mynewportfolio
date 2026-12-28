@@ -11,30 +11,31 @@ import { localizePath, toLang, ui } from '../i18n'
 const lang = toLang(Astro.currentLocale)
 const t = ui[lang]
 ---
-<nav aria-label={t.nav}>
+<nav aria-label={t.nav} transition:animate="none">
     <ul>
         <Buttonnav href={localizePath('/', lang)} label={t.home}>
-          <Hogar width='40'/>
+          <Hogar width='24'/>
         </Buttonnav>
         <Buttonnav href={localizePath('/about', lang)} label={t.about}>
-          <AboutMe width='40'/>
+          <AboutMe width='24'/>
         </Buttonnav>
         <Buttonnav href={localizePath('/projects', lang)} label={t.projects}>
-          <Projects width='40'/>
+          <Projects width='24'/>
         </Buttonnav>
         <Buttonnav href={localizePath('/experience', lang)} label={t.experience}>
-          <Experience width='40'/>
+          <Experience width='24'/>
         </Buttonnav>
         <Buttonnav href={localizePath('/contact', lang)} label={t.contact}>
-          <Contact width='40'/>
+          <Contact width='24'/>
         </Buttonnav>
-        <li><Theme label={t.theme}/></li>
+        <li><Theme label={t.theme} short={t.themeShort}/></li>
     </ul>
 </nav>
 <style>
     nav{
-        --nav-icon: 40px;
-        --nav-padding: 10px;
+        --nav-icon: 24px;
+        --nav-item: 64px;
+        --nav-label: 0.75rem;
         position: sticky;
         display: flex;
         justify-content: center;
@@ -42,6 +43,8 @@ const t = ui[lang]
         bottom: 0;
         width: 100%;
         height: var(--navbar-height);
+        /* En iPhone, que no quede debajo de la barra de inicio */
+        padding-bottom: env(safe-area-inset-bottom);
         z-index: 1000;
         /* La barra ocupa todo el ancho, pero solo la píldora recibe clics */
         pointer-events: none;
@@ -49,23 +52,48 @@ const t = ui[lang]
     ul{
         display: flex;
         align-items: center;
-        gap: 1rem;
-        padding: 8px 16px;
+        gap: 2px;
+        padding: 4px 8px;
         border: 1px solid var(--border);
-        border-radius: 20rem;
+        border-radius: 1.75rem;
         background-color: var(--nav);
+        box-shadow: var(--shadow);
         backdrop-filter: blur(16px);
         list-style: none;
         pointer-events: auto;
     }
+    @media (prefers-reduced-motion: no-preference) {
+        ul {
+            animation: nav-in 0.6s var(--ease-out) 0.2s both;
+        }
+    }
+    @keyframes nav-in {
+        from {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+    }
     @media (max-width: 640px) {
         nav {
-            --nav-icon: 24px;
-            --nav-padding: 9px;
+            --nav-item: 52px;
+            --nav-label: 0.6875rem;
         }
         ul {
-            gap: 6px;
-            padding: 6px 8px;
+            padding: 4px;
+        }
+    }
+    /* Celulares muy angostos: el texto queda solo para lectores de pantalla */
+    @media (max-width: 379px) {
+        nav :global(.label) {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+        nav {
+            --nav-item: 44px;
         }
     }
 </style>

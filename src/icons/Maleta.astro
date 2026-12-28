@@ -51,9 +51,9 @@ const { width,height = width } = Astro.props
     </g>
 </svg>
 <style>
-    .sun { fill: black; }
+    .sun { fill: currentColor; }
     .moon { fill: transparent; }
 
     :global(.dark) .sun { fill: transparent; }
-    :global(.dark) .moon { fill: white; }
+    :global(.dark) .moon { fill: currentColor; }
 </style>

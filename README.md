@@ -25,6 +25,12 @@ TypeScript queda en la versión 6 hasta que `@astrojs/check` admita la 7.
 | Colores y estilos compartidos | `src/styles/global.css` |
 | Dominio del sitio | `astro.config.mjs` |
 
+## Animaciones y accesibilidad
+
+- Las animaciones (entrada escalonada con `.enter` y `--i`, aparición al scrollear con `.reveal`, cambio de página y filtros de proyectos) están en `src/styles/global.css` y se apagan solas si el sistema pide reducir el movimiento.
+- `.reveal` usa `animation-timeline: view()`: en navegadores que no lo soportan, el contenido se ve igual, sin animación.
+- Los links que abren otra pestaña llevan la flecha ↗ y un aviso para lectores de pantalla (`newTab` en `src/i18n.ts`).
+
 ## Idiomas
 
 El español está en `/` y el inglés en `/en`. Las dos versiones usan las mismas vistas (`src/views/`), y cada texto se escribe con `es` y `en`.

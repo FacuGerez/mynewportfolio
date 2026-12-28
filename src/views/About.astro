@@ -10,13 +10,13 @@ const t = ui[lang];
 
 <Layout title={t.about} description={t.aboutDescription}>
 	<PageHeader title={t.about} />
-	<div class="bio">
+	<div class="bio enter" style="--i: 1">
 		{profile.about.map((paragraph) => <p>{paragraph[lang]}</p>)}
 	</div>
 	<h2>{t.howIWork}</h2>
 	<div class="strengths">
 		{profile.strengths.map(({ title, description }) => (
-			<section class="card">
+			<section class="card reveal">
 				<h3>{title[lang]}</h3>
 				<p>{description[lang]}</p>
 			</section>
@@ -25,7 +25,7 @@ const t = ui[lang];
 	<h2>{t.stack}</h2>
 	<div class="skills">
 		{profile.skills.map(({ group, items }) => (
-			<section class="card">
+			<section class="card reveal">
 				<h3>{group[lang]}</h3>
 				<ul class="tags">{items.map((item) => <li>{item}</li>)}</ul>
 			</section>

@@ -11,17 +11,17 @@ const featured = (await getProjects()).filter((project) => project.featured).sli
 ---
 
 <div class="home__bento">
-	<Bentoindiv title={t.projects} href={localizePath('/projects', lang)} gridarea="bento1">
+	<Bentoindiv title={t.projects} href={localizePath('/projects', lang)} gridarea="bento1" index={0}>
 		<ul class="projects">
 			{featured.map((project) => (
 				<li>
-					<a href={project.url} target="_blank" rel="noopener">{project.title[lang]}</a>
+					<a href={project.url} target="_blank" rel="noopener">{project.title[lang]}<span class="sr-only"> {t.newTab}</span></a>
 					<p class="muted">{project.description?.[lang]}</p>
 				</li>
 			))}
 		</ul>
 	</Bentoindiv>
-	<Bentoindiv title={t.experience} href={localizePath('/experience', lang)} gridarea="bento2">
+	<Bentoindiv title={t.experience} href={localizePath('/experience', lang)} gridarea="bento2" index={1}>
 		<ul class="experience">
 			{jobs.slice(0, 3).map((job) => (
 				<li>
@@ -32,14 +32,15 @@ const featured = (await getProjects()).filter((project) => project.featured).sli
 			))}
 		</ul>
 	</Bentoindiv>
-	<Bentoindiv title={t.about} href={localizePath('/about', lang)} gridarea="bento3">
+	<Bentoindiv title={t.about} href={localizePath('/about', lang)} gridarea="bento3" index={2}>
 		<p>{profile.summary[lang]}</p>
 		<ul class="tags">
 			{["TypeScript", "Java", "Spring Boot", "React", "Python"].map((skill) => <li>{skill}</li>)}
 		</ul>
 	</Bentoindiv>
-	<Bentoindiv title={t.contactMe} href={localizePath('/contact', lang)} gridarea="bento4">
+	<Bentoindiv title={t.contactMe} href={localizePath('/contact', lang)} gridarea="bento4" index={3}>
 		<p>{t.contactTeaser}</p>
+		<p class="email muted">{profile.links.email}</p>
 	</Bentoindiv>
 </div>
 
@@ -69,9 +70,20 @@ const featured = (await getProjects()).filter((project) => project.featured).sli
 		z-index: 1;
 		font-weight: 700;
 		text-underline-offset: 3px;
+		transition: color 0.2s;
+	}
+	@media (hover: hover) {
+		.projects a:hover {
+			color: var(--accent);
+		}
 	}
 	.experience p:first-child {
 		font-weight: 700;
+	}
+	.email {
+		margin-top: auto;
+		overflow-wrap: anywhere;
+		font-size: 0.9rem;
 	}
 	@media (max-width: 640px) {
 		.home__bento {

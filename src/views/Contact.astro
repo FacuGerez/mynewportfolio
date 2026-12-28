@@ -4,6 +4,8 @@ import PageHeader from '../components/PageHeader.astro';
 import Github from "../icons/GithubIcon.astro";
 import Linkedin from "../icons/LinkedinIcon.astro";
 import Whatsapp from "../icons/WhatsappIcon.astro";
+import External from "../icons/ExternalIcon.astro";
+import Email from "../icons/EmailIcon.astro";
 import { profile } from '../data/profile';
 import { toLang, ui } from '../i18n';
 
@@ -15,18 +17,20 @@ const { links } = profile;
 
 <Layout title={t.contact} description={t.contactDescription}>
 	<PageHeader title={t.contactMe} description={t.contactIntro} />
-	<section class="card">
+	<section class="card enter" style="--i: 2">
 		<h2>Email</h2>
 		<p class="email">{links.email}</p>
 		<div class="actions">
-			<a class="pill" href={`mailto:${links.email}`}>{t.sendEmail}</a>
-			<button class="pill" type="button" data-copy={links.email} data-copied={t.copied} data-error={t.copyError} aria-live="polite">{t.copy}</button>
+			<a class="pill pill--primary" href={`mailto:${links.email}`}><Email width="18" /> {t.sendEmail}</a>
+			<button class="pill" type="button" data-copy={links.email} data-copied={t.copied} data-error={t.copyError}>{t.copy}</button>
 		</div>
+		<!-- Aviso aparte para lectores de pantalla: el botón cambia de texto, pero eso no siempre se anuncia -->
+		<p class="sr-only" role="status" data-copy-status></p>
 	</section>
 	<div class="social">
-		<a class="card" href={links.whatsapp} target="_blank" rel="noopener"><Whatsapp width="28" /> WhatsApp</a>
-		<a class="card" href={links.linkedin} target="_blank" rel="me noopener"><Linkedin width="28" /> LinkedIn</a>
-		<a class="card" href={links.github} target="_blank" rel="me noopener"><Github width="28" /> GitHub</a>
+		<a class="card enter" style="--i: 3" href={links.whatsapp} target="_blank" rel="noopener"><Whatsapp width="28" /> WhatsApp <External width="16" /><span class="sr-only">{t.newTab}</span></a>
+		<a class="card enter" style="--i: 4" href={links.linkedin} target="_blank" rel="me noopener"><Linkedin width="28" /> LinkedIn <External width="16" /><span class="sr-only">{t.newTab}</span></a>
+		<a class="card enter" style="--i: 5" href={links.github} target="_blank" rel="me noopener"><Github width="28" /> GitHub <External width="16" /><span class="sr-only">{t.newTab}</span></a>
 	</div>
 </Layout>
 
@@ -55,11 +59,25 @@ const { links } = profile;
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
+		font-weight: 600;
 		text-decoration: none;
-		transition: border-color 0.2s;
+		transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease-out);
 	}
-	.social a:hover {
-		border-color: var(--accent);
+	/* La flecha queda a la derecha: avisa que abre otro sitio */
+	.social a :global(svg:last-of-type) {
+		margin-left: auto;
+		opacity: 0.7;
+		transition: transform 0.2s var(--ease-out);
+	}
+	@media (hover: hover) {
+		.social a:hover {
+			border-color: var(--accent);
+			box-shadow: var(--shadow);
+			transform: translateY(-3px);
+		}
+		.social a:hover :global(svg:last-of-type) {
+			transform: translate(2px, -2px);
+		}
 	}
 </style>
 
@@ -67,17 +85,24 @@ const { links } = profile;
 	document.addEventListener('click', async (event) => {
 		const button = (event.target as Element).closest<HTMLButtonElement>('[data-copy]');
 		if (!button) return;
+		const status = document.querySelector<HTMLElement>('[data-copy-status]');
 		const label = button.textContent;
-		button.disabled = true;
+		// aria-disabled y no disabled: un botón deshabilitado pierde el foco del teclado
+		if (button.getAttribute('aria-disabled') === 'true') return;
+		button.setAttribute('aria-disabled', 'true');
+		let message: string;
 		try {
 			await navigator.clipboard.writeText(button.dataset.copy!);
-			button.textContent = button.dataset.copied!;
+			message = button.dataset.copied!;
 		} catch {
-			button.textContent = button.dataset.error!;
+			message = button.dataset.error!;
 		}
+		button.textContent = message;
+		if (status) status.textContent = message;
 		setTimeout(() => {
 			button.textContent = label;
-			button.disabled = false;
+			button.removeAttribute('aria-disabled');
+			if (status) status.textContent = '';
 		}, 2500);
 	});
 </script>

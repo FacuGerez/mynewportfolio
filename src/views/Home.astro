@@ -5,8 +5,10 @@ import Github from "../icons/GithubIcon.astro";
 import Linkedin from "../icons/LinkedinIcon.astro";
 import Email from "../icons/EmailIcon.astro";
 import Cv from "../icons/CvIcon.astro";
+import External from "../icons/ExternalIcon.astro";
+import Arrow from "../icons/ArrowIcon.astro";
 import { profile } from '../data/profile';
-import { toLang, ui } from '../i18n';
+import { localizePath, toLang, ui } from '../i18n';
 
 const lang = toLang(Astro.currentLocale);
 const t = ui[lang];
@@ -17,15 +19,23 @@ const { links } = profile;
 <Layout description={t.homeDescription}>
 	<div class="home">
 		<div class="home__content">
-			<img class="home__logo" src="/logo.webp" alt={t.logoAlt} width="112" height="112" />
-			<h1 class="home__title">{profile.name}</h1>
-			<p class="home__role">{profile.role[lang]} · {profile.location}</p>
-			<p class="home__description muted">{profile.tagline[lang]}</p>
-			<ul class="home__links">
-				<li><a href={links.github} target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><Github width="24" /></a></li>
-				<li><a href={links.linkedin} target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><Linkedin width="24" /></a></li>
-				<li><a href={`mailto:${links.email}`} aria-label="Email" title="Email"><Email width="24" /></a></li>
-				{links.cv[lang] && <li><a href={links.cv[lang]} target="_blank" aria-label={t.cv} title={t.cv}><Cv width="24" /></a></li>}
+			<img class="home__logo enter" style="--i: 0" src="/logo.webp" alt={t.logoAlt} width="112" height="112" fetchpriority="high" />
+			<h1 class="home__title enter" style="--i: 1">{profile.name}</h1>
+			<p class="home__role enter" style="--i: 2">{profile.role[lang]} · {profile.location}</p>
+			<p class="home__description muted enter" style="--i: 3">{profile.tagline[lang]}</p>
+			<!-- Acciones visibles con texto: lo que más busca quien llega al sitio -->
+			<div class="home__actions enter" style="--i: 4">
+				<a class="pill pill--primary" href={localizePath('/contact', lang)}>{t.contactMe} <Arrow /></a>
+				{links.cv[lang] && (
+					<a class="pill" href={links.cv[lang]} target="_blank" rel="noopener">
+						<Cv width="16" /> {t.viewCv} <External width="14" /><span class="sr-only">{t.newTab}</span>
+					</a>
+				)}
+			</div>
+			<ul class="home__links enter" style="--i: 5">
+				<li><a href={links.github} target="_blank" rel="me noopener" aria-label={`GitHub ${t.newTab}`} title="GitHub"><Github width="22" /></a></li>
+				<li><a href={links.linkedin} target="_blank" rel="me noopener" aria-label={`LinkedIn ${t.newTab}`} title="LinkedIn"><Linkedin width="22" /></a></li>
+				<li><a href={`mailto:${links.email}`} aria-label={`Email: ${links.email}`} title={links.email}><Email width="22" /></a></li>
 			</ul>
 		</div>
 		<GridBento />
@@ -40,11 +50,18 @@ const { links } = profile;
 	.home__logo {
 		border: 2px solid var(--accent);
 		border-radius: 100%;
+		transition: transform 0.4s var(--ease-out);
+	}
+	@media (hover: hover) {
+		.home__logo:hover {
+			transform: rotate(-4deg) scale(1.04);
+		}
 	}
 	.home__title {
 		margin-top: 0.75rem;
 		font-size: clamp(2.25rem, 7vw, 3.25rem);
 		font-weight: 800;
+		letter-spacing: -0.02em;
 	}
 	.home__role {
 		margin-top: 0.25rem;
@@ -54,20 +71,37 @@ const { links } = profile;
 		max-width: 58ch;
 		margin-top: 0.75rem;
 	}
+	.home__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1.5rem;
+	}
+	.home__actions :global(.arrow) {
+		transition: transform 0.2s var(--ease-out);
+	}
+	@media (hover: hover) {
+		.home__actions a:hover :global(.arrow) {
+			transform: translateX(3px);
+		}
+	}
 	.home__links {
 		display: flex;
 		gap: 0.25rem;
 		/* Alinea el primer ícono con el texto, sin perder área táctil */
-		margin: 0.75rem 0 0 -10px;
+		margin: 0.75rem 0 0 -11px;
 		list-style: none;
 	}
 	.home__links a {
 		display: flex;
-		padding: 10px;
+		padding: 11px;
 		border-radius: 100%;
-		transition: color 0.2s;
+		transition: color 0.2s, background-color 0.2s;
 	}
-	.home__links a:hover {
-		color: var(--accent);
+	@media (hover: hover) {
+		.home__links a:hover {
+			color: var(--accent);
+			background-color: var(--chip);
+		}
 	}
 </style>

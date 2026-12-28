@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { academicWork, education, jobs, profile } from '../data/profile';
+import External from '../icons/ExternalIcon.astro';
 import { toLang, ui } from '../i18n';
 
 const lang = toLang(Astro.currentLocale);
@@ -16,7 +17,7 @@ const t = ui[lang];
 			<h2>{t.work}</h2>
 			<ol>
 				{jobs.map((job) => (
-					<li>
+					<li class="reveal">
 						<p class="muted">{job.period[lang]}</p>
 						<div class="card">
 							<h3>{job.role[lang]} · {job.company}</h3>
@@ -32,7 +33,7 @@ const t = ui[lang];
 	<section>
 		<h2>{t.education}</h2>
 		<ol>
-			<li>
+			<li class="reveal">
 				<p class="muted">{education.period[lang]}</p>
 				<div class="card">
 					<h3>{education.title[lang]}</h3>
@@ -47,12 +48,12 @@ const t = ui[lang];
 		<h2>{t.academic}</h2>
 		<ol>
 			{academicWork.map((work) => (
-				<li>
+				<li class="reveal">
 					<p class="muted">{work.period}</p>
 					<div class="card">
 						<h3>{work.title[lang]}</h3>
 						<p>{work.description[lang]}</p>
-						<a href={`${profile.links.github}/${work.repo}`} target="_blank" rel="noopener" aria-label={`${t.viewCodeOf} ${work.title[lang]}`}>{t.viewCode}</a>
+						<a href={`${profile.links.github}/${work.repo}`} target="_blank" rel="noopener" aria-label={`${t.viewCodeOf} ${work.title[lang]} ${t.newTab}`}>{t.viewCode} <External width="14" /></a>
 					</div>
 				</li>
 			))}
@@ -72,13 +73,52 @@ const t = ui[lang];
 		gap: 0.75rem;
 		list-style: none;
 	}
+	ol {
+		position: relative;
+	}
 	ol > li {
+		position: relative;
 		display: grid;
 		grid-template-columns: 9rem 1fr;
 		gap: 1rem;
 	}
+	/* Línea de tiempo: una línea vertical y un punto por cada etapa */
+	/* Tramo de línea desde este punto hasta el siguiente (0.75rem es el gap de la lista) */
+	ol > li:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		top: 1.6rem;
+		left: 9.5rem;
+		width: 2px;
+		height: calc(100% + 0.75rem);
+		margin-left: -1px;
+		background: var(--border);
+	}
+	ol > li::before {
+		content: '';
+		z-index: 1;
+		position: absolute;
+		top: 1.6rem;
+		left: 9.5rem;
+		width: 0.7rem;
+		height: 0.7rem;
+		margin: -0.35rem 0 0 -0.35rem;
+		border: 2px solid var(--accent);
+		border-radius: 100%;
+		background: var(--background);
+	}
+	ol > li:first-child::before {
+		background: var(--accent);
+	}
 	ol > li > p {
 		padding-top: 1.25rem;
+		/* Fecha alineada a la derecha, pegada a la línea de tiempo */
+		padding-right: 1rem;
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+	}
+	ol > li > .card {
+		margin-left: 0.5rem;
 	}
 	.card {
 		display: grid;
@@ -89,7 +129,18 @@ const t = ui[lang];
 		font-size: 1.15rem;
 	}
 	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		min-height: 32px;
+		font-weight: 600;
 		text-underline-offset: 3px;
+		transition: color 0.2s;
+	}
+	@media (hover: hover) {
+		a:hover {
+			color: var(--accent);
+		}
 	}
 	@media (max-width: 640px) {
 		ol > li {
@@ -98,6 +149,15 @@ const t = ui[lang];
 		}
 		ol > li > p {
 			padding-top: 0.5rem;
+			padding-right: 0;
+			text-align: left;
+		}
+		ol > li > .card {
+			margin-left: 0;
+		}
+		ol > li::after,
+		ol > li::before {
+			display: none;
 		}
 	}
 </style>

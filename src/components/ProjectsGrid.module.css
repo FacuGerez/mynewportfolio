@@ -16,10 +16,14 @@
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
-	transition: border-color 0.2s;
+	transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease-out);
 }
-.card:hover {
-	border-color: var(--accent);
+@media (hover: hover) {
+	.card:hover {
+		border-color: var(--accent);
+		box-shadow: var(--shadow);
+		transform: translateY(-3px);
+	}
 }
 .card h2 {
 	font-size: 1.2rem;
@@ -45,8 +49,12 @@
 	margin-right: 0.4rem;
 	border-radius: 100%;
 }
-.links a {
-	padding: 0.35rem 0;
-	font-weight: 700;
-	text-underline-offset: 3px;
+.links {
+	gap: 0.5rem;
 }
+.links a {
+	min-height: 40px;
+	padding: 0.3rem 0.9rem;
+	font-weight: 600;
+}
+
