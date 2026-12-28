@@ -33,6 +33,10 @@ const blocks = (['es', 'en'] as const).map((lang) => ({ lang, t: ui[lang], home:
 		justify-items: start;
 		gap: 1rem;
 	}
+	/* display: grid le gana al atributo hidden, así que hay que ocultarlo a mano */
+	.not-found[hidden] {
+		display: none;
+	}
 	.not-found + .not-found:not([hidden]) {
 		margin-top: 3rem;
 	}
