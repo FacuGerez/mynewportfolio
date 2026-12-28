@@ -71,9 +71,9 @@ html.dark body::before {
 main {
 	width: 100%;
 	max-width: 960px;
-	min-height: calc(100vh - var(--navbar-height));
+	min-height: calc(100vh - var(--navbar-height) - 3rem);
 	/* dvh descuenta las barras del navegador en el celular */
-	min-height: calc(100dvh - var(--navbar-height));
+	min-height: calc(100dvh - var(--navbar-height) - 3rem);
 	margin: 0 auto;
 	padding: clamp(2.5rem, 10vh, 6rem) 1.25rem 3rem;
 	outline: none;
@@ -226,7 +226,51 @@ p {
 	top: 1rem;
 	right: 1.25rem;
 	z-index: 1;
+	display: flex;
+	gap: 2px;
+	padding: 3px;
+	border: 1px solid var(--border-strong);
+	border-radius: 3rem;
 	backdrop-filter: blur(8px);
+}
+.lang a {
+	display: grid;
+	place-items: center;
+	min-width: 44px;
+	min-height: 38px;
+	padding: 0 0.6rem;
+	border-radius: 3rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+	transition: background-color 0.2s, color 0.2s;
+}
+/* Idioma actual: relleno de acento, como la página actual en la barra */
+.lang a[aria-current='true'] {
+	background-color: var(--accent);
+	color: var(--on-accent);
+}
+@media (hover: hover) {
+	.lang a:not([aria-current='true']):hover {
+		background-color: var(--active);
+	}
+}
+
+/* Pie de página: queda entre el contenido y la barra de navegación */
+.site-footer {
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 0 1.25rem 1.5rem;
+	font-size: 0.85rem;
+}
+.site-footer a {
+	text-underline-offset: 3px;
+}
+@media (hover: hover) {
+	.site-footer a:hover {
+		color: var(--accent);
+	}
 }
 
 /* Transición entre páginas (la usa Layout.astro) */

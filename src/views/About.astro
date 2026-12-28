@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import NextStep from '../components/NextStep.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { profile } from '../data/profile';
 import { toLang, ui } from '../i18n';
@@ -31,6 +32,7 @@ const t = ui[lang];
 			</section>
 		))}
 	</div>
+	<NextStep />
 </Layout>
 
 <style>

@@ -40,7 +40,7 @@ const featured = (await getProjects()).filter((project) => project.featured).sli
 	</Bentoindiv>
 	<Bentoindiv title={t.contactMe} href={localizePath('/contact', lang)} gridarea="bento4" index={3}>
 		<p>{t.contactTeaser}</p>
-		<p class="email muted">{profile.links.email}</p>
+		<a class="email" href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
 	</Bentoindiv>
 </div>
 
@@ -81,9 +81,21 @@ const featured = (await getProjects()).filter((project) => project.featured).sli
 		font-weight: 700;
 	}
 	.email {
+		/* Por encima del enlace que cubre la tarjeta: abre el correo directo */
+		position: relative;
+		z-index: 1;
+		align-self: flex-start;
 		margin-top: auto;
 		overflow-wrap: anywhere;
-		font-size: 0.9rem;
+		font-size: 0.95rem;
+		font-weight: 600;
+		text-underline-offset: 3px;
+		transition: color 0.2s;
+	}
+	@media (hover: hover) {
+		.email:hover {
+			color: var(--accent);
+		}
 	}
 	@media (max-width: 640px) {
 		.home__bento {

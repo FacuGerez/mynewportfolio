@@ -1,22 +1,43 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PageHeader from '../components/PageHeader.astro';
+import { ui } from '../i18n';
+
+// Vercel sirve esta misma página para cualquier dirección que no existe, así que el
+// idioma se elige en el navegador según la URL. Sin JavaScript se ven los dos.
+const blocks = (['es', 'en'] as const).map((lang) => ({ lang, t: ui[lang], home: lang === 'es' ? '/' : '/en' }));
 ---
 
-<Layout title="Página no encontrada" description="Esta página no existe." noindex>
-	<PageHeader title="Esta página no existe" description="Puede que el enlace esté mal escrito o que la página se haya movido." />
-	<p lang="en">This page does not exist. The link may be wrong or the page may have moved.</p>
-	<div class="actions">
-		<a class="pill" href="/">Volver al inicio</a>
-		<a class="pill" href="/en" lang="en">Back to home</a>
-	</div>
+<Layout title="Página no encontrada · Page not found" description="Esta página no existe." noindex>
+	{blocks.map(({ lang, t, home }) => (
+		<section class="not-found" lang={lang} data-lang={lang}>
+			<h1 class="enter" style="--i: 0">{t.notFoundTitle}</h1>
+			<p class="muted enter" style="--i: 1">{t.notFoundText}</p>
+			<a class="pill pill--primary enter" style="--i: 2" href={home}>{t.backHome}</a>
+		</section>
+	))}
+	<script is:inline>
+		(() => {
+			const lang = /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'es';
+			document.documentElement.lang = lang;
+			document.querySelectorAll('.not-found').forEach((block) => {
+				block.hidden = block.dataset.lang !== lang;
+			});
+		})();
+	</script>
 </Layout>
 
+
 <style>
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin-top: 1.5rem;
+	.not-found {
+		display: grid;
+		justify-items: start;
+		gap: 1rem;
+	}
+	.not-found + .not-found:not([hidden]) {
+		margin-top: 3rem;
+	}
+	h1 {
+		font-size: clamp(2rem, 6vw, 3rem);
+		letter-spacing: -0.02em;
 	}
 </style>

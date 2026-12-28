@@ -45,16 +45,17 @@ const { label, short } = Astro.props;
         line-height: 1.2;
         white-space: nowrap;
     }
+    /* Sin relleno al pasar el mouse: así no se confunde con la página actual */
     @media (hover: hover) {
-        button:hover .icon {
-            background-color: var(--active);
-            transform: translateY(-2px);
+        button:hover svg {
+            transform: rotate(-15deg);
         }
     }
     button:active .icon {
         transform: scale(0.94);
     }
     svg {
+        transition: transform 0.3s var(--ease-out);
         width: var(--nav-icon);
         height: var(--nav-icon);
     }

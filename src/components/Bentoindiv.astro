@@ -11,7 +11,7 @@ const { title, href, gridarea, index = 0 } = Astro.props as BentoindivProps;
 ---
 
 <article class:list={['card', 'enter', gridarea]} style={`--i: ${index + 6}`}>
-    <h2><a class="pill" href={href}>{title} <Arrow /></a></h2>
+    <h2><a href={href}>{title} <Arrow /></a></h2>
     <slot />
 </article>
 <style>
@@ -30,8 +30,7 @@ const { title, href, gridarea, index = 0 } = Astro.props as BentoindivProps;
             transform: translateY(-3px);
         }
         article:hover h2 a {
-            background-color: var(--active);
-            border-color: var(--accent);
+            color: var(--accent);
         }
         article:hover :global(.arrow) {
             transform: translateX(3px);
@@ -41,8 +40,16 @@ const { title, href, gridarea, index = 0 } = Astro.props as BentoindivProps;
         border-color: var(--accent);
     }
     h2 {
-        font-size: 1rem;
-        font-weight: 600;
+        font-size: 1.15rem;
+        font-weight: 700;
+    }
+    h2 a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 32px;
+        text-decoration: none;
+        transition: color 0.2s;
     }
     h2 :global(.arrow) {
         transition: transform 0.2s var(--ease-out);

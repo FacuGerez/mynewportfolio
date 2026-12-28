@@ -21,7 +21,6 @@ const pageChange = {
 };
 const pageAnimation = { forwards: pageChange, backwards: pageChange };
 const lang = toLang(Astro.currentLocale);
-const otherLang: Lang = lang === 'es' ? 'en' : 'es';
 const path = basePath(Astro.url.pathname);
 const urlFor = (target: Lang) => new URL(localizePath(path, target), Astro.site);
 const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role[lang]}`;
@@ -96,14 +95,26 @@ const person = {
 		<a class="skip" href="#contenido">{ui[lang].skip}</a>
 		{!noindex && (
 			<header>
-				<a class="pill lang" href={localizePath(path, otherLang)} hreflang={otherLang} lang={otherLang}>
-					{otherLang === 'en' ? 'English' : 'Español'}
-				</a>
+				<!-- Selector de idioma: muestra en cuál estás y deja pasar al otro -->
+				<nav class="lang" aria-label={ui[lang].language}>
+					{(['es', 'en'] as const).map((code) => (
+						<a
+							href={localizePath(path, code)}
+							hreflang={code}
+							lang={code}
+							aria-label={code === 'es' ? 'Español' : 'English'}
+							aria-current={code === lang ? 'true' : undefined}
+						>{code.toUpperCase()}</a>
+					))}
+				</nav>
 			</header>
 		)}
 		<main id="contenido" tabindex="-1" transition:animate={pageAnimation}>
 			<slot />
 		</main>
+		<footer class="site-footer">
+			<p class="muted">© {new Date().getFullYear()} {profile.name} · <a href="https://github.com/FacuGerez/mynewportfolio" target="_blank" rel="noopener">{ui[lang].siteCode}<span class="sr-only"> {ui[lang].newTab}</span></a></p>
+		</footer>
 		<NavbarSticky/>
 	</body>
 </html>

@@ -28,7 +28,7 @@ const t = ui[lang]
         <Buttonnav href={localizePath('/contact', lang)} label={t.contact}>
           <Contact width='24'/>
         </Buttonnav>
-        <li><Theme label={t.theme} short={t.themeShort}/></li>
+        <li class="theme"><Theme label={t.theme} short={t.themeShort}/></li>
     </ul>
 </nav>
 <style>
@@ -61,6 +61,14 @@ const t = ui[lang]
         backdrop-filter: blur(16px);
         list-style: none;
         pointer-events: auto;
+    }
+    /* El tema es un ajuste, no una sección: un separador lo aparta de la navegación */
+    .theme {
+        display: flex;
+        align-items: center;
+        margin-left: 4px;
+        padding-left: 4px;
+        border-left: 1px solid var(--border);
     }
     @media (prefers-reduced-motion: no-preference) {
         ul {

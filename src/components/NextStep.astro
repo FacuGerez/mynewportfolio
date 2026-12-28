@@ -1,0 +1,48 @@
+---
+// Cierre de página: un siguiente paso claro en vez de un final sin salida
+import Arrow from '../icons/ArrowIcon.astro';
+import Cv from '../icons/CvIcon.astro';
+import External from '../icons/ExternalIcon.astro';
+import { profile } from '../data/profile';
+import { localizePath, toLang, ui } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = ui[lang];
+const cv = profile.links.cv[lang];
+---
+
+<section class="next card reveal" aria-labelledby="next-title">
+	<div>
+		<h2 id="next-title">{t.nextTitle}</h2>
+		<p class="muted">{t.nextText}</p>
+	</div>
+	<div class="actions">
+		<a class="pill pill--primary" href={localizePath('/contact', lang)}>{t.contactMe} <Arrow /></a>
+		{cv && (
+			<a class="pill" href={cv} target="_blank" rel="noopener">
+				<Cv width="16" /> {t.viewCv} <External width="14" /><span class="sr-only">{t.newTab}</span>
+			</a>
+		)}
+	</div>
+</section>
+
+<style>
+	.next {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem 2rem;
+		margin-top: 3rem;
+		padding: 1.5rem;
+	}
+	h2 {
+		font-size: 1.35rem;
+		margin-bottom: 0.25rem;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+</style>
