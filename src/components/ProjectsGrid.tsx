@@ -70,12 +70,12 @@ function withTransition(update: () => void) {
 	doc.startViewTransition(() => flushSync(update));
 }
 
-function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
+function ProjectCard({ project, lang, featured = false, Heading = 'h2' }: { project: Project; lang: Lang; featured?: boolean; Heading?: 'h2' | 'h3' }) {
 	const t = ui[lang];
 	const title = project.title[lang];
 	return (
-		<li className={`card reveal ${styles.card}`} style={{ viewTransitionName: transitionName(project.name) }}>
-			<h2>{title}</h2>
+		<li className={`card reveal ${styles.card} ${featured ? styles.featured : ''}`} style={{ viewTransitionName: transitionName(project.name) }}>
+			<Heading className={styles.title}>{title}</Heading>
 			{project.description && <p className="muted">{project.description[lang]}</p>}
 			{project.tags.length > 0 && (
 				<ul className="tags" aria-label={t.technologies}>
@@ -128,6 +128,9 @@ export default function ProjectsGrid({ initialProjects, lang }: { initialProject
 	const languages = [...new Set(projects.flatMap((project) => project.language ?? []))].sort();
 	const selected = language && languages.includes(language) ? language : null;
 	const visible = selected ? projects.filter((project) => project.language === selected) : projects;
+	// Sin filtro, los destacados van arriba y más grandes; con un filtro, todos en la misma grilla
+	const featured = selected ? [] : visible.filter((project) => project.featured);
+	const rest = selected ? visible : visible.filter((project) => !project.featured);
 
 	return (
 		<>
@@ -144,9 +147,28 @@ export default function ProjectsGrid({ initialProjects, lang }: { initialProject
 			<p className={`muted ${styles.count}`} role="status">
 				{visible.length} {visible.length === 1 ? t.projectOne : t.projectMany}
 			</p>
-			<ul className={styles.grid}>
-				{visible.map((project) => <ProjectCard key={project.name} project={project} lang={lang} />)}
-			</ul>
+			{featured.length > 0 ? (
+				<>
+					<section className={styles.block} aria-labelledby="destacados">
+						<h2 id="destacados" className={styles.section}>{t.featuredTitle}</h2>
+						<ul className={`${styles.grid} ${styles.featuredGrid}`}>
+							{featured.map((project) => <ProjectCard key={project.name} project={project} lang={lang} featured Heading="h3" />)}
+						</ul>
+					</section>
+					{rest.length > 0 && (
+						<section className={styles.block} aria-labelledby="mas-proyectos">
+							<h2 id="mas-proyectos" className={styles.section}>{t.moreProjects}</h2>
+							<ul className={styles.grid}>
+								{rest.map((project) => <ProjectCard key={project.name} project={project} lang={lang} Heading="h3" />)}
+							</ul>
+						</section>
+					)}
+				</>
+			) : (
+				<ul className={styles.grid}>
+					{visible.map((project) => <ProjectCard key={project.name} project={project} lang={lang} />)}
+				</ul>
+			)}
 		</>
 	);
 }

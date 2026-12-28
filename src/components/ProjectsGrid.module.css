@@ -25,9 +25,39 @@
 		transform: translateY(-3px);
 	}
 }
-.card h2 {
+.title {
 	font-size: 1.2rem;
 	overflow-wrap: anywhere;
+}
+.section {
+	margin-bottom: 0.75rem;
+	font-size: 1.1rem;
+	color: var(--muted);
+	font-weight: 600;
+}
+.block + .block {
+	margin-top: 2rem;
+}
+/* Destacados: dos por fila y el primero a todo el ancho */
+.featuredGrid {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+}
+.featured {
+	padding: 1.5rem;
+	border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.featured .title {
+	font-size: 1.45rem;
+}
+.featured:first-child {
+	grid-column: 1 / -1;
+}
+.featured:first-child .title {
+	font-size: clamp(1.5rem, 3vw, 1.9rem);
+}
+.featured:first-child > p {
+	max-width: 62ch;
+	font-size: 1.05rem;
 }
 .footer {
 	margin-top: auto;

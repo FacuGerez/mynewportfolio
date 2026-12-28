@@ -74,10 +74,17 @@ const person = {
 		<script is:inline>
 			// En línea y en el head: aplica el tema antes del primer pintado, sin parpadeo
 			(() => {
+				const systemDark = matchMedia('(prefers-color-scheme: dark)');
 				const applyTheme = () => {
-					const theme = localStorage.getItem('theme');
-					const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+					let theme = null;
+					try {
+						theme = localStorage.getItem('theme');
+					} catch {}
+					const mode = theme === 'light' || theme === 'dark' ? theme : 'system';
+					const dark = mode === 'system' ? systemDark.matches : mode === 'dark';
 					document.documentElement.classList.toggle('dark', dark);
+					// El botón de tema muestra el modo elegido: claro, oscuro o sistema
+					document.documentElement.dataset.themeMode = mode;
 					// La barra del navegador en el celular sigue al tema elegido, no solo al del sistema
 					document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
 						meta.setAttribute('content', dark ? '#0c0014' : '#fcebfd');
@@ -86,6 +93,8 @@ const person = {
 				window.__applyTheme = applyTheme;
 				applyTheme();
 				document.addEventListener('astro:after-swap', applyTheme);
+				// En modo sistema, sigue los cambios del dispositivo sin recargar
+				systemDark.addEventListener('change', applyTheme);
 			})();
 		</script>
 		<ClientRouter />
